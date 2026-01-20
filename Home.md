@@ -1,0 +1,1 @@
+Hello, this is the documentation to understand how to use the common JS code of GridSound.
