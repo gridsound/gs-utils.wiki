@@ -42,8 +42,9 @@ jq.$each( ( el, i ) => {} ); // nl.forEach( ( el, i ) => {} );
 
 // ........................
 
-jq.$child(  0 );            // create a GSUjq object with the firstChild of each item.
-jq.$child( -1 );            // create a GSUjq object with the lastChild of each item.
+jq.$child(  0 ); // create a GSUjq object with the first child of each item.
+jq.$child( -1 ); // create a GSUjq object with the last child of each item.
+jq.$children();  // create a GSUjq object with all the children of each item.
 
 // ........................
 
