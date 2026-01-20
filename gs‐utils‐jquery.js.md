@@ -20,59 +20,39 @@ GSUjq( element, ".clazz" )
 
 # Doc
 
-### `GSUjq` (constructor)
-
 ``` js
+
+// The different constructors
+
 GSUjq( "div" );         // [ ...document.querySelectorAll( "div" ) ]
 GSUjq( elem, "div" );   // [ ...elem.querySelectorAll( "div" ) ]
 GSUjq( elem );          // [ elem ]
 GSUjq( [ elA, elB ] );  // [ elA, elB ]
 GSUjq( "<div>" );       // [ document.createElement( "div" ) ]
-```
 
----------------
+// ........................
 
-### `$size`
-``` js
-jq.$size(); // return the length of the list.
-```
+const jq = GSUjq( "div" );
+const nl = document.querySelectorAll( "div" );
 
----------------
+jq.$size();                  // get the length of the list.
+jq.$at(  0 );                // get the first DOM element of the list.
+jq.$at( -1 );                // get the last one.
+jq.$each( ( el, i ) => {} ); // nl.forEach( ( el, i ) => {} );
 
-### `$at`
-``` js
-jq.$at(  0 ); // return the first DOM element of the list.
-jq.$at( -1 ); // return the last one.
-```
+// ........................
 
----------------
-
-### `$each`
-``` js
-GSUjq( "div" ).$each( ( el, i ) => {} ); // equivalent to document.querySelectorAll( "div" ).forEach( ( el, i ) => {} );
-```
-
----------------
-
-### `$attr`
-``` js
-jq.$attr( "foo", 21 ); // jq.$each( el => el.setAttribute( "foo", 21 ) );
-```
-###### `$attr` aliases
-``` js
+jq.$attr( "foo", 21 );     // jq.$each( el => el.setAttribute( "foo", 21 ) );
+// aliases
 jq.$viewbox( w, h );       // jq.$attr( "viewBox", `0 0 ${w} ${h}` );
 jq.$viewbox( x, y, w, h ); // jq.$attr( "viewBox", `${x} ${y} ${w} ${h}` );
-```
 
----------------
+// ........................
 
-### `$trigger`
-``` js
 jq.$trigger( "click" ); // jq.$each( el => el.click() );
-```
-###### `$trigger` aliases
-``` js
-jq.$click();  // jq.$trigger( "click" );
-jq.$play();   // jq.$trigger( "play" );
-jq.$pause();  // jq.$trigger( "pause" );
+// aliases
+jq.$click();            // jq.$trigger( "click" );
+jq.$play();             // jq.$trigger( "play" );
+jq.$pause();            // jq.$trigger( "pause" );
+
 ```
