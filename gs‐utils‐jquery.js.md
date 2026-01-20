@@ -36,7 +36,7 @@ _________
 ``` js
 jq.$attr( "foo", 21 ); // jq.$each( el => el.setAttribute( "foo", 21 ) );
 ```
-###### `$attr`'s aliases
+###### `$attr` aliases
 ``` js
 jq.$viewbox( w, h );       // jq.$attr( "viewBox", `0 0 ${w} ${h}` );
 jq.$viewbox( x, y, w, h ); // jq.$attr( "viewBox", `${x} ${y} ${w} ${h}` );
@@ -47,7 +47,7 @@ _________
 ``` js
 jq.$trigger( "click" ); // jq.$each( el => el.click() );
 ```
-###### `$trigger`'s aliases
+###### `$trigger` aliases
 ``` js
 jq.$click();  // jq.$trigger( "click" );
 jq.$play();   // jq.$trigger( "play" );
