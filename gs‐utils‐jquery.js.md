@@ -1,5 +1,6 @@
-This file contains a little re-implementation of the famous [jQuery](https://github.com/jquery) library. The goal is to have the same *function chaining* and an elegant way to manipulate a single DOM element or an entire list at the same time.
+# Intro
 
+This file contains a little re-implementation of the famous [jQuery](https://github.com/jquery) library. The goal is to have the same *function chaining* and an elegant way to manipulate a single DOM element or an entire list at the same time.  
 For example:
 
 ``` js
@@ -15,4 +16,40 @@ element.querySelectorAll( ".clazz" ).forEach( el => {
 GSUjq( element, ".clazz" )
     .$attr( "foo", 21 )
     .$on( "click", () => {} );
+```
+
+# Doc
+
+### `GSUjq` (constructor)
+
+``` js
+GSUjq( "div" );         // [ ...document.querySelectorAll( "div" ) ]
+GSUjq( elem, "div" );   // [ ...elem.querySelectorAll( "div" ) ]
+GSUjq( elem );          // [ elem ]
+GSUjq( [ elA, elB ] );  // [ elA, elB ]
+GSUjq( "<div>" );       // [ document.createElement( "div" ) ]
+```
+
+_________
+
+### `$attr`
+``` js
+jq.$attr( "foo", 21 ); // jq.$each( el => el.setAttribute( "foo", 21 ) );
+```
+###### `$attr`'s aliases
+``` js
+jq.$viewbox( w, h );       // jq.$attr( "viewBox", `0 0 ${w} ${h}` );
+jq.$viewbox( x, y, w, h ); // jq.$attr( "viewBox", `${x} ${y} ${w} ${h}` );
+```
+_________
+
+### `$trigger`
+``` js
+jq.$trigger( "click" ); // jq.$each( el => el.click() );
+```
+###### `$trigger`'s aliases
+``` js
+jq.$click();  // jq.$trigger( "click" );
+jq.$play();   // jq.$trigger( "play" );
+jq.$pause();  // jq.$trigger( "pause" );
 ```
