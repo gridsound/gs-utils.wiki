@@ -30,7 +30,29 @@ GSUjq( [ elA, elB ] );  // [ elA, elB ]
 GSUjq( "<div>" );       // [ document.createElement( "div" ) ]
 ```
 
-_________
+---------------
+
+### `$size`
+``` js
+jq.$size(); // return the length of the list.
+```
+
+---------------
+
+### `$at`
+``` js
+jq.$at(  0 ); // return the first DOM element of the list.
+jq.$at( -1 ); // return the last one.
+```
+
+---------------
+
+### `$each`
+``` js
+GSUjq( "div" ).$each( ( el, i ) => {} ); // equivalent to document.querySelectorAll( "div" ).forEach( ( el, i ) => {} );
+```
+
+---------------
 
 ### `$attr`
 ``` js
@@ -41,7 +63,8 @@ jq.$attr( "foo", 21 ); // jq.$each( el => el.setAttribute( "foo", 21 ) );
 jq.$viewbox( w, h );       // jq.$attr( "viewBox", `0 0 ${w} ${h}` );
 jq.$viewbox( x, y, w, h ); // jq.$attr( "viewBox", `${x} ${y} ${w} ${h}` );
 ```
-_________
+
+---------------
 
 ### `$trigger`
 ``` js
