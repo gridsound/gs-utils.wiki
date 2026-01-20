@@ -42,6 +42,12 @@ jq.$each( ( el, i ) => {} ); // nl.forEach( ( el, i ) => {} );
 
 // ........................
 
+jq.$child(  0 );            // create a GSUjq object with the firstChild of each item.
+jq.$child( -1 );            // create a GSUjq object with the lastChild of each item.
+
+// ........................
+
+jq.$attr( "foo" );         // jq.$at( 0 ).getAttribute( "foo" );
 jq.$attr( "foo", 21 );     // jq.$each( el => el.setAttribute( "foo", 21 ) );
 // aliases
 jq.$viewbox( w, h );       // jq.$attr( "viewBox", `0 0 ${w} ${h}` );
