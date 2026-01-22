@@ -38,6 +38,7 @@ const nl = document.querySelectorAll( "div" );
 jq.$size();                  // get the length of the list.
 jq.$get(  0 );               // get the first DOM element of the list.
 jq.$get( -1 );               // get the last one.
+jq.$at( n );                 // equals to GSUjq( jq.$get( n ) )
 jq.$each( ( el, i ) => {} ); // nl.forEach( ( el, i ) => {} );
 
 // ........................
