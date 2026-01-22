@@ -36,8 +36,8 @@ const jq = GSUjq( "div" );
 const nl = document.querySelectorAll( "div" );
 
 jq.$size();                  // get the length of the list.
-jq.$at(  0 );                // get the first DOM element of the list.
-jq.$at( -1 );                // get the last one.
+jq.$get(  0 );               // get the first DOM element of the list.
+jq.$get( -1 );               // get the last one.
 jq.$each( ( el, i ) => {} ); // nl.forEach( ( el, i ) => {} );
 
 // ........................
@@ -48,7 +48,7 @@ jq.$children();  // create a GSUjq object with all the children of each item.
 
 // ........................
 
-jq.$attr( "foo" );         // jq.$at( 0 ).getAttribute( "foo" );
+jq.$attr( "foo" );         // jq.$get( 0 ).getAttribute( "foo" );
 jq.$attr( "foo", 21 );     // jq.$each( el => el.setAttribute( "foo", 21 ) );
 // aliases
 jq.$viewbox( w, h );       // jq.$attr( "viewBox", `0 0 ${w} ${h}` );
