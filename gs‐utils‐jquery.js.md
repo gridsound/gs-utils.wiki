@@ -14,49 +14,34 @@ $( element, ".clazz" )
     .$on( "click", () => {} );
 ```
 
-# Doc
 
 ``` js
-
-// The different constructors
-
-$( "div" );         // [ ...document.querySelectorAll( "div" ) ]
-$( elem, "div" );   // [ ...elem.querySelectorAll( "div" ) ]
-$( elem );          // [ elem ]
-$( [ elA, elB ] );  // [ elA, elB ]
-$( "<div>" );       // [ document.createElement( "div" ) ]
-
-// ........................
-
-const jq = $( "div" );
-const nl = document.querySelectorAll( "div" );
-
-jq.$size();                  // get the length of the list.
-jq.$get(  0 );               // get the first DOM element of the list.
-jq.$get( -1 );               // get the last one.
-jq.$at( n );                 // equals to $( jq.$get( n ) )
-jq.$each( ( el, i ) => {} ); // nl.forEach( ( el, i ) => {} );
-
-// ........................
-
-jq.$child(  0 ); // create a $ object with the first child of each item.
-jq.$child( -1 ); // create a $ object with the last child of each item.
-jq.$children();  // create a $ object with all the children of each item.
-
-// ........................
-
-jq.$attr( "foo" );         // jq.$get( 0 ).getAttribute( "foo" );
-jq.$attr( "foo", 21 );     // jq.$each( el => el.setAttribute( "foo", 21 ) );
-// aliases
-jq.$viewbox( w, h );       // jq.$attr( "viewBox", `0 0 ${w} ${h}` );
-jq.$viewbox( x, y, w, h ); // jq.$attr( "viewBox", `${x} ${y} ${w} ${h}` );
-
-// ........................
-
-jq.$trigger( "click" ); // jq.$each( el => el.click() );
-// aliases
-jq.$click();            // jq.$trigger( "click" );
-jq.$play();             // jq.$trigger( "play" );
-jq.$pause();            // jq.$trigger( "pause" );
-
+/**    jQuery style                                     Native way                                             **/
+/**...............................................**...........................................................**/
+/**/   const a = jq.$getAttr( "a" );             /**/   const a = el.getAttribute( "a" );                     /**/
+/**...............................................**...........................................................**/
+/**/   const [ a, b ] = jq.$getAttr( "a", "b" ); /**/   const a = el.getAttribute( "a" );                     /**/
+/**/                                             /**/   const b = el.getAttribute( "b" );                     /**/
+/**...............................................**...........................................................**/
+/**/   const h = jq.$hasAttr( "a" );             /**/   const h = el.hasAttribute( "a" );                     /**/
+/**...............................................**...........................................................**/
+/**/   jq.$rmAttr( "a" );                        /**/   el.removeAttribute( "a" );                            /**/
+/**...............................................**...........................................................**/
+/**/   jq.$rmAttr( "a", "b" );                   /**/   el.removeAttribute( "a" );                            /**/
+/**/                                             /**/   el.removeAttribute( "b" );                            /**/
+/**...............................................**...........................................................**/
+/**/   jq.$addAttr( "a" );                       /**/   el.setAttribute( "a", "" );                           /**/
+/**...............................................**...........................................................**/
+/**/   jq.$addAttr( "a", "b" );                  /**/   el.setAttribute( "a", "" );                           /**/
+/**/                                             /**/   el.setAttribute( "b", "" );                           /**/
+/**...............................................**...........................................................**/
+/**/   jq.$setAttr( "a", "hello" );              /**/   el.setAttribute( "a", "hello" );                      /**/
+/**...............................................**...........................................................**/
+/**/   jq.$setAttr( {                            /**/   el.setAttribute( "a", "hello" );                      /**/
+/**/       a: "hello",                           /**/   el.setAttribute( "b", "world" );                      /**/
+/**/       b: "world",                           /**/                                                         /**/
+/**/   } );                                      /**/                                                         /**/
+/**...............................................**...........................................................**/
+/**/   jq.$viewbox( w, h );                      /**/   el.setAttribute( "viewBox", `0 0 ${w} ${h}` );        /**/
+/**/   jq.$viewbox( x, y, w, h );                /**/   el.setAttribute( "viewBox", `${x} ${y} ${w} ${h}` );  /**/
 ```
