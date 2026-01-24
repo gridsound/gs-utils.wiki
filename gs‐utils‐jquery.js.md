@@ -9,7 +9,7 @@ element.querySelectorAll( ".clazz" ).forEach( el => {
 } );
 
 // jQuery mindset
-GSUjq( element, ".clazz" )
+$( element, ".clazz" )
     .$attr( "foo", 21 )
     .$on( "click", () => {} );
 ```
@@ -20,28 +20,28 @@ GSUjq( element, ".clazz" )
 
 // The different constructors
 
-GSUjq( "div" );         // [ ...document.querySelectorAll( "div" ) ]
-GSUjq( elem, "div" );   // [ ...elem.querySelectorAll( "div" ) ]
-GSUjq( elem );          // [ elem ]
-GSUjq( [ elA, elB ] );  // [ elA, elB ]
-GSUjq( "<div>" );       // [ document.createElement( "div" ) ]
+$( "div" );         // [ ...document.querySelectorAll( "div" ) ]
+$( elem, "div" );   // [ ...elem.querySelectorAll( "div" ) ]
+$( elem );          // [ elem ]
+$( [ elA, elB ] );  // [ elA, elB ]
+$( "<div>" );       // [ document.createElement( "div" ) ]
 
 // ........................
 
-const jq = GSUjq( "div" );
+const jq = $( "div" );
 const nl = document.querySelectorAll( "div" );
 
 jq.$size();                  // get the length of the list.
 jq.$get(  0 );               // get the first DOM element of the list.
 jq.$get( -1 );               // get the last one.
-jq.$at( n );                 // equals to GSUjq( jq.$get( n ) )
+jq.$at( n );                 // equals to $( jq.$get( n ) )
 jq.$each( ( el, i ) => {} ); // nl.forEach( ( el, i ) => {} );
 
 // ........................
 
-jq.$child(  0 ); // create a GSUjq object with the first child of each item.
-jq.$child( -1 ); // create a GSUjq object with the last child of each item.
-jq.$children();  // create a GSUjq object with all the children of each item.
+jq.$child(  0 ); // create a $ object with the first child of each item.
+jq.$child( -1 ); // create a $ object with the last child of each item.
+jq.$children();  // create a $ object with all the children of each item.
 
 // ........................
 
