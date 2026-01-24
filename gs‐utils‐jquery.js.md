@@ -10,7 +10,7 @@ element.querySelectorAll( ".clazz" ).forEach( el => {
 
 // jQuery mindset
 $( element, ".clazz" )
-    .$attr( "foo", 21 )
+    .$setAttr( "foo", 21 )
     .$on( "click", () => {} );
 ```
 
