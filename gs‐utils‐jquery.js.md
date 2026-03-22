@@ -69,6 +69,8 @@ $( element )
 /**/   jq.$togClass( "c" );                      /**/   el.classList.toggle( "c" );                           /**/
 /**/   jq.$togClass( "c", true );                /**/   el.classList.toggle( "c", true );                     /**/
 /**...............................................**...........................................................**/
+/**/   const bcr = jq.$bcr();                    /**/   const bcr = el.getBoundingClientRect();               /**/
+/**...............................................**...........................................................**/
 /**/   const x = jq.$left();                     /**/   const x = parseFloat( getComputedStyle( el ).left );  /**/
 /**/   const y = jq.$top();                      /**/   const y = parseFloat( getComputedStyle( el ).top );   /**/
 /**/   const w = jq.$width();                    /**/   const w = el.clientWidth;                             /**/
