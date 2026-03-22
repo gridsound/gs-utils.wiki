@@ -9,7 +9,8 @@ element.querySelectorAll( ".clazz" ).forEach( el => {
 } );
 
 // jQuery mindset
-$( element, ".clazz" )
+$( element )
+    .$query( ".clazz" )
     .$setAttr( "foo", 21 )
     .$on( "click", () => {} );
 ```
