@@ -5,7 +5,7 @@ For example:
 // Native JS
 element.querySelectorAll( ".clazz" ).forEach( el => {
     el.setAttribute( "foo", 21 );
-    el.addEventListener( "click", () => {} );
+    el.onclick = () => {};
 } );
 
 // jQuery mindset
