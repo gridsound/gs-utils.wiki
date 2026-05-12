@@ -43,7 +43,7 @@ $( element )
 /**/   jq.$setAttr( {                            /**/   el.setAttribute( "a", "hello" );                      /**/
 /**/       a: "hello",                           /**/   el.setAttribute( "b", "world" );                      /**/
 /**/       b: "world",                           /**/   el.setAttribute( "c", "" );                           /**/
-/**/       c: true,                              /**/   el.rmAttribute( "d" );                                /**/
+/**/       c: true,                              /**/   el.removeAttribute( "d" );                            /**/
 /**/       d: false,                             /**/                                                         /**/
 /**/   } );                                      /**/                                                         /**/
 /**...............................................**...........................................................**/
